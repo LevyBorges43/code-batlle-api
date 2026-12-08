@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { beforeEach, describe, it } from 'node:test'
 import { FakeHashGenerator } from '../../../test/cryptography/fake-hash-generator'
+import { FakeTokenGenerator } from '../../../test/cryptography/fake-token-generator'
 import { FakeMailProvider } from '../../../test/providers/fake-mail-provider'
 import { InMemoryUsersRepository } from '../../../test/repositories/in-memory-users-repository'
 import { InMemoryVerificationsRepository } from '../../../test/repositories/in-memory-verifications-repository'
@@ -11,6 +12,7 @@ describe('SendResetPasswordEmailUseCase', () => {
   let verificationsRepository: InMemoryVerificationsRepository
   let mailProvider: FakeMailProvider
   let hashGenerator: FakeHashGenerator
+  let tokenGenerator: FakeTokenGenerator
   let sut: SendResetPasswordEmailUseCase
 
   beforeEach(() => {
@@ -18,10 +20,12 @@ describe('SendResetPasswordEmailUseCase', () => {
     verificationsRepository = new InMemoryVerificationsRepository()
     mailProvider = new FakeMailProvider()
     hashGenerator = new FakeHashGenerator()
+    tokenGenerator = new FakeTokenGenerator()
     sut = new SendResetPasswordEmailUseCase(
       usersRepository,
       verificationsRepository,
       mailProvider,
+      tokenGenerator,
     )
   })
 

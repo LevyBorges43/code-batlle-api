@@ -1,6 +1,6 @@
-import { randomBytes } from 'node:crypto'
 import type { UsersRepository } from '../../../repositories/users-repository'
 import type { VerificationsRepository } from '../../../repositories/verifications-repository'
+import type { TokenGenerator } from '../../../services/cryptography/token-generator'
 import type { IMailProvider } from '../../providers/mail-provider'
 import { DEFAULT_RESET_PASSWORD_EXPIRES_IN_MINUTES } from '../../constants/reset-password'
 import { resetPasswordTemplate } from '../../template/reset-password-termplate'
@@ -16,6 +16,7 @@ export class SendResetPasswordEmailUseCase {
     private readonly usersRepository: UsersRepository,
     private readonly verificationsRepository: VerificationsRepository,
     private readonly mailProvider: IMailProvider,
+    private readonly tokenGenerator: TokenGenerator,
   ) {}
 
   async execute({
@@ -29,7 +30,7 @@ export class SendResetPasswordEmailUseCase {
       return
     }
 
-    const token = randomBytes(32).toString('hex')
+    const token = await this.tokenGenerator.generate()
     const expiresAt = new Date(Date.now() + expiresInMinutes * 60 * 1000)
 
     await this.verificationsRepository.create({
