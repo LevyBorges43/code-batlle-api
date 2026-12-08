@@ -7,6 +7,8 @@ export interface CreateUserData {
 }
 
 export interface UsersRepository {
+  findById(id: string): Promise<User | null>
   findByEmail(email: string): Promise<User | null>
   create(data: CreateUserData): Promise<User>
+  updatePassword(id: string, password: string): Promise<void>
 }

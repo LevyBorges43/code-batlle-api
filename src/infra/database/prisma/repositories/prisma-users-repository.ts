@@ -9,6 +9,16 @@ import { prisma } from '../client'
 export class PrismaUsersRepository implements UsersRepository {
   constructor(private readonly prismaClient: PrismaClient = prisma) {}
 
+  async findById(id: string): Promise<User | null> {
+    const user = await this.prismaClient.user.findUnique({
+      where: {
+        id,
+      },
+    })
+
+    return user
+  }
+
   async findByEmail(email: string): Promise<User | null> {
     const user = await this.prismaClient.user.findUnique({
       where: {
@@ -25,5 +35,16 @@ export class PrismaUsersRepository implements UsersRepository {
     })
 
     return user
+  }
+
+  async updatePassword(id: string, password: string): Promise<void> {
+    await this.prismaClient.user.update({
+      where: {
+        id,
+      },
+      data: {
+        password,
+      },
+    })
   }
 }

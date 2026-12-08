@@ -8,6 +8,12 @@ import type {
 export class InMemoryUsersRepository implements UsersRepository {
   public items: User[] = []
 
+  async findById(id: string): Promise<User | null> {
+    const user = this.items.find((item) => item.id === id)
+
+    return user ?? null
+  }
+
   async findByEmail(email: string): Promise<User | null> {
     const user = this.items.find((item) => item.email === email)
 
@@ -26,5 +32,13 @@ export class InMemoryUsersRepository implements UsersRepository {
     this.items.push(user)
 
     return user
+  }
+
+  async updatePassword(id: string, password: string): Promise<void> {
+    const userIndex = this.items.findIndex((item) => item.id === id)
+
+    if (userIndex >= 0) {
+      this.items[userIndex].password = password
+    }
   }
 }

@@ -34,4 +34,12 @@ export class PrismaVerificationsRepository implements VerificationsRepository {
       },
     })
   }
+
+  async deleteManyByIdentifier(identifier: string): Promise<void> {
+    await this.prismaClient.verification.deleteMany({
+      where: {
+        identifier,
+      },
+    })
+  }
 }

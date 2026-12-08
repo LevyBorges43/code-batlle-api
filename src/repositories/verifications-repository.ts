@@ -10,4 +10,5 @@ export interface VerificationsRepository {
   create(data: CreateVerificationData): Promise<Verification>
   findByValue(value: string): Promise<Verification | null>
   deleteById(id: string): Promise<void>
+  deleteManyByIdentifier(identifier: string): Promise<void>
 }
