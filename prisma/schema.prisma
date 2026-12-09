@@ -13,11 +13,17 @@ datasource db {
 }
 
 model User {
-  id         String   @id @default(uuid())
-  name       String
-  email      String   @unique
-  password   String
-  created_at DateTime @default(now())
+  id                String   @id @default(uuid())
+  name              String
+  email             String   @unique
+  password          String
+  banner            String?
+  avatar            String?
+  bio               String?
+  location          String?
+  favorite_language String?
+  github            String?
+  created_at        DateTime @default(now())
 
   sessions Session[]
   accounts Account[]

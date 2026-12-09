@@ -7,6 +7,6 @@ permissions: { id-token: write, contents: read, pull-requests: write, issues: wr
 jobs:
   review:
     if: github.event_name != 'issue_comment' || contains(github.event.comment.body, '/review') || contains(github.event.comment.body, '/oc')
-    uses: LBDev06/.github/.github/workflows/global-review.yml@main
+    uses: LevyBorges43/.github/.github/workflows/global-review.yml@main
     secrets:
       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}

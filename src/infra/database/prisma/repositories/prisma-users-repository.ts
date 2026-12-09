@@ -1,6 +1,7 @@
 import type { User } from '../../../../domain/entities/user'
 import type {
   CreateUserData,
+  UpdateUserProfileData,
   UsersRepository,
 } from '../../../../repositories/users-repository'
 import type { PrismaClient } from '../../../../generated/prisma/client'
@@ -46,5 +47,16 @@ export class PrismaUsersRepository implements UsersRepository {
         password,
       },
     })
+  }
+
+  async updateProfile(id: string, data: UpdateUserProfileData): Promise<User> {
+    const user = await this.prismaClient.user.update({
+      where: {
+        id,
+      },
+      data,
+    })
+
+    return user
   }
 }
