@@ -7,6 +7,8 @@ export interface CreateUserData {
 }
 
 export interface UpdateUserProfileData {
+  avatar?: string | null
+  banner?: string | null
   bio?: string | null
   location?: string | null
   github?: string | null

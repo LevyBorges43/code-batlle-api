@@ -1,10 +1,17 @@
 import fastify from 'fastify'
+import multipart from '@fastify/multipart'
 import { ZodError } from 'zod'
 import { env } from '../infra/config/env'
 import { usersRoutes } from './controllers/users/routes'
 
 export const app = fastify({
   logger: env.NODE_ENV === 'dev',
+})
+
+app.register(multipart, {
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB
+  },
 })
 
 app.register(usersRoutes)

@@ -59,6 +59,8 @@ export class InMemoryUsersRepository implements UsersRepository {
     const existingUser = this.items[userIndex]
     const updatedUser: User = {
       ...existingUser,
+      ...(data.avatar !== undefined ? { avatar: data.avatar } : {}),
+      ...(data.banner !== undefined ? { banner: data.banner } : {}),
       ...(data.bio !== undefined ? { bio: data.bio } : {}),
       ...(data.location !== undefined ? { location: data.location } : {}),
       ...(data.github !== undefined ? { github: data.github } : {}),
