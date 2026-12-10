@@ -2,6 +2,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify'
 import { z } from 'zod'
 import { UserAlreadyExistsError } from '../../../errors/user-already-exists-error'
 import { makeRegisterUserUseCase } from '../../factories/users/make-register-user-use-case'
+import { UserPresenter } from '../../presenters/user-presenter'
 
 const registerBodySchema = z.object({
   name: z.string().trim().min(1),
@@ -22,12 +23,7 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
     })
 
     return reply.status(201).send({
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        created_at: user.created_at,
-      },
+      user: UserPresenter.toHTTP(user),
     })
   } catch (err) {
     if (err instanceof UserAlreadyExistsError) {

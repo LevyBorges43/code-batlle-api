@@ -2,6 +2,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify'
 import { z } from 'zod'
 import { ResourceNotFoundError } from '../../../errors/resource-not-found-error'
 import { makeUpdateProfileUseCase } from '../../factories/users/make-update-profile-use-case'
+import { UserPresenter } from '../../presenters/user-presenter'
 
 const updateProfileParamsSchema = z.object({
   userId: z.string().uuid(),
@@ -54,16 +55,7 @@ export async function updateProfile(
     })
 
     return reply.status(200).send({
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        bio: user.bio ?? null,
-        location: user.location ?? null,
-        github: user.github ?? null,
-        favorite_language: user.favorite_language ?? null,
-        created_at: user.created_at,
-      },
+      user: UserPresenter.toHTTP(user),
     })
   } catch (err) {
     if (err instanceof ResourceNotFoundError) {

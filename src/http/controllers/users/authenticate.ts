@@ -2,6 +2,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify'
 import { z } from 'zod'
 import { InvalidCredentialsError } from '../../../errors/invalid-credentials-error'
 import { makeAuthenticateUserUseCase } from '../../factories/users/make-authenticate-user-use-case'
+import { UserPresenter } from '../../presenters/user-presenter'
 
 const authenticateBodySchema = z.object({
   email: z.string().email(),
@@ -23,12 +24,7 @@ export async function authenticate(
     })
 
     return reply.status(200).send({
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        created_at: user.created_at,
-      },
+      user: UserPresenter.toHTTP(user),
     })
   } catch (err) {
     if (err instanceof InvalidCredentialsError) {

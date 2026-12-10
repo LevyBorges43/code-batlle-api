@@ -6,6 +6,7 @@ import type {
 } from '../../../domain/use-cases/users/upload-user-image'
 import { InvalidFileError } from '../../../errors/invalid-file-error'
 import { ResourceNotFoundError } from '../../../errors/resource-not-found-error'
+import { UserPresenter } from '../../presenters/user-presenter'
 
 const uploadImageParamsSchema = z.object({
   userId: z.string().uuid(),
@@ -54,18 +55,7 @@ export async function handleUserImageUpload(
     })
 
     return reply.status(200).send({
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        avatar: user.avatar ?? null,
-        banner: user.banner ?? null,
-        bio: user.bio ?? null,
-        location: user.location ?? null,
-        github: user.github ?? null,
-        favorite_language: user.favorite_language ?? null,
-        created_at: user.created_at,
-      },
+      user: UserPresenter.toHTTP(user),
     })
   } catch (err) {
     if (err instanceof ResourceNotFoundError) {
