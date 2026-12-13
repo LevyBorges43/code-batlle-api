@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify'
 import { verifyJwt } from '../../middlewares/verify-jwt'
 import { authenticate } from './authenticate'
 import { changePassword } from './change-password'
+import { profile } from './profile'
 import { register } from './register'
 import { resetPassword } from './reset-password'
 import { sendResetPasswordEmail } from './send-reset-password-email'
@@ -14,6 +15,8 @@ export async function usersRoutes(app: FastifyInstance) {
   app.post('/sessions', authenticate)
   app.post('/password/forgot', sendResetPasswordEmail)
   app.post('/password/reset', resetPassword)
+
+  app.get('/me', { onRequest: [verifyJwt] }, profile)
 
   app.patch('/users/:userId/password', { onRequest: [verifyJwt] }, changePassword)
   app.patch('/users/:userId/profile', { onRequest: [verifyJwt] }, updateProfile)
