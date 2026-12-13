@@ -23,7 +23,17 @@ export async function authenticate(
       password,
     })
 
+    const token = await reply.jwtSign(
+      {},
+      {
+        sign: {
+          sub: user.id,
+        },
+      },
+    )
+
     return reply.status(200).send({
+      token,
       user: UserPresenter.toHTTP(user),
     })
   } catch (err) {

@@ -40,6 +40,11 @@ export async function updateProfile(
   reply: FastifyReply,
 ) {
   const { userId } = updateProfileParamsSchema.parse(request.params)
+
+  if (request.user.sub !== userId) {
+    return reply.status(403).send({ message: 'Forbidden.' })
+  }
+
   const { bio, location, github, favoriteLanguage } =
     updateProfileBodySchema.parse(request.body)
 

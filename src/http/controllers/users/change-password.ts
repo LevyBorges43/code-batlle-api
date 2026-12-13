@@ -18,6 +18,11 @@ export async function changePassword(
   reply: FastifyReply,
 ) {
   const { userId } = changePasswordParamsSchema.parse(request.params)
+
+  if (request.user.sub !== userId) {
+    return reply.status(403).send({ message: 'Forbidden.' })
+  }
+
   const { currentPassword, newPassword } = changePasswordBodySchema.parse(
     request.body,
   )

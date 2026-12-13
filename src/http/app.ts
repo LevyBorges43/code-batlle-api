@@ -1,4 +1,5 @@
 import fastify from 'fastify'
+import fastifyJwt from '@fastify/jwt'
 import multipart from '@fastify/multipart'
 import { ZodError } from 'zod'
 import { env } from '../infra/config/env'
@@ -6,6 +7,13 @@ import { usersRoutes } from './controllers/users/routes'
 
 export const app = fastify({
   logger: env.NODE_ENV === 'dev',
+})
+
+app.register(fastifyJwt, {
+  secret: env.JWT_SECRET,
+  sign: {
+    expiresIn: env.JWT_EXPIRES_IN,
+  },
 })
 
 app.register(multipart, {

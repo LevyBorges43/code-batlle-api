@@ -23,6 +23,10 @@ export async function handleUserImageUpload(
 ) {
   const { userId } = uploadImageParamsSchema.parse(request.params)
 
+  if (request.user.sub !== userId) {
+    return reply.status(403).send({ message: 'Forbidden.' })
+  }
+
   let data
   try {
     data = await request.file()

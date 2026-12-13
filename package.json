@@ -21,6 +21,7 @@
   "homepage": "https://github.com/LBDev06/code-batlle-api#readme",
   "dependencies": {
     "@fastify/cors": "^11.4.3",
+    "@fastify/jwt": "^10.2.9",
     "@fastify/multipart": "^10.1.9",
     "@fastify/rate-limit": "^11.3.0",
     "@prisma/adapter-pg": "^7.10.1",
