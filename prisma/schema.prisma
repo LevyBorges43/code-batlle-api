@@ -25,8 +25,10 @@ model User {
   github            String?
   created_at        DateTime @default(now())
 
-  sessions Session[]
-  accounts Account[]
+  sessions      Session[]
+  accounts      Account[]
+  won_matches   Match[]       @relation("MatchWinner")
+  match_players MatchPlayer[]
 
   @@map("users")
 }
@@ -72,4 +74,90 @@ model Verification {
 
   @@index([identifier])
   @@map("verifications")
+}
+
+enum Difficulty {
+  Easy
+  Medium
+  Hard
+}
+
+enum MatchMode {
+  Ranked
+  Private
+}
+
+enum MatchStatus {
+  Starting
+  InProgress
+  Finished
+  Cancelled
+}
+
+enum MatchEndReason {
+  Solved
+  Forfeit
+  Disconnected
+  Disconnect_Timeout
+  TimeUp
+}
+
+model Problem {
+  id            String     @id @default(uuid())
+  slug          String     @unique
+  title         String
+  difficulty    Difficulty
+  description   String
+  constraints   String
+  function_name String
+  starter_code  Json
+  test_cases    Json
+  created_at    DateTime   @default(now())
+
+  matches Match[]
+
+  @@map("problems")
+}
+
+model Match {
+  id               String          @id @default(uuid())
+  mode             MatchMode
+  difficulty       Difficulty
+  duration_seconds Int
+  status           MatchStatus     @default(Starting)
+  end_reason       MatchEndReason?
+  problem_id       String
+  problem          Problem         @relation(fields: [problem_id], references: [id])
+  winner_id        String?
+  winner           User?           @relation("MatchWinner", fields: [winner_id], references: [id])
+  started_at       DateTime
+  ended_at         DateTime
+  finished_at      DateTime?
+  created_at       DateTime        @default(now())
+
+  players MatchPlayer[]
+
+  @@index([problem_id])
+  @@index([winner_id])
+  @@index([status])
+  @@map("matches")
+}
+
+model MatchPlayer {
+  id           String    @id @default(uuid())
+  match_id     String
+  match        Match     @relation(fields: [match_id], references: [id], onDelete: Cascade)
+  user_id      String
+  user         User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  passed_tests Int       @default(0)
+  total_tests  Int       @default(0)
+  last_code    String?
+  language     String?
+  solved_at    DateTime?
+  joined_at    DateTime  @default(now())
+
+  @@unique([match_id, user_id])
+  @@index([match_id])
+  @@index([user_id])
+  @@map("match_players")
 }

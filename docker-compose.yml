@@ -11,5 +11,14 @@ services:
     volumes:
       - code_batlle_pg_data:/var/lib/postgresql/data
 
+  redis:
+    image: docker.io/library/redis:7-alpine
+    container_name: code-batlle-redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - code_batlle_redis_data:/data
+
 volumes:
   code_batlle_pg_data:
+  code_batlle_redis_data:
